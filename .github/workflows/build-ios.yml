@@ -1,5 +1,8 @@
 name: Build iOS IPA (unsigned)
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
@@ -51,3 +54,10 @@ jobs:
         with:
           name: ClaudeVision-ipa
           path: ClaudeVision/ios/ClaudeVision.ipa
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: VisionClaude iPhone build ${{ github.run_number }}
+          files: ClaudeVision/ios/ClaudeVision.ipa
